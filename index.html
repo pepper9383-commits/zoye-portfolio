@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZOYE | Elite Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Outfit:wght@300;600;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+
+    <style>
+        :root { 
+            --cyan: #00FFFF; 
+            /* Premium Midnight Navy-Black Gradient */
+            --dark-top: #02040a; 
+            --dark-bottom: #080808;
+            --white: #ffffff; 
+            --glass: rgba(255, 255, 255, 0.03); 
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+
+        body { 
+            background: linear-gradient(180deg, var(--dark-top) 0%, var(--dark-bottom) 100%);
+            color: var(--white); 
+            font-family: 'Outfit', sans-serif; 
+            overflow-x: hidden; 
+        }
+
+        /* 3D Background */
+        #bg-canvas { position: fixed; top: 0; left: 0; z-index: -1; }
+        
+        .cursor { 
+            position: fixed; width: 12px; height: 12px; background: var(--cyan); 
+            border-radius: 50%; pointer-events: none; z-index: 9999; 
+            box-shadow: 0 0 20px var(--cyan); 
+        }
+
+        /* Navigation */
+        nav { 
+            position: fixed; width: 100%; padding: 30px 60px; 
+            display: flex; justify-content: space-between; z-index: 1000; 
+            backdrop-filter: blur(10px); background: rgba(0,0,0,0.3); 
+        }
+        .logo { font-family: 'Syncopate'; font-size: 1.5rem; letter-spacing: 5px; font-weight: 900; }
+        .logo span { color: var(--cyan); }
+
+        /* Sections Styling */
+        section { min-height: 100vh; padding: 120px 10vw; display: flex; flex-direction: column; justify-content: center; position: relative; }
+        .sec-title { font-family: 'Bebas Neue'; font-size: 6rem; color: var(--cyan); margin-bottom: 40px; line-height: 1; }
+        .outline { color: transparent; -webkit-text-stroke: 1px white; opacity: 0.3; }
+
+        /* HERO */
+        .hero { text-align: center; align-items: center; }
+        .hero h1 { font-family: 'Bebas Neue'; font-size: clamp(6rem, 20vw, 15rem); line-height: 0.8; }
+        .hero-sub { color: var(--cyan); letter-spacing: 12px; font-size: 0.8rem; margin-top: 20px; text-transform: uppercase; }
+
+        /* ABOUT */
+        .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .about-text { font-size: 1.5rem; line-height: 1.6; font-weight: 300; }
+        .highlight { color: var(--cyan); font-weight: 600; }
+
+        /* SKILLS */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .skill-card { 
+            background: var(--glass); padding: 30px; border-radius: 20px; 
+            border: 1px solid rgba(255,255,255,0.05); 
+            backdrop-filter: blur(5px);
+        }
+        .skill-info { display: flex; justify-content: space-between; margin-bottom: 10px; font-family: 'Syncopate'; font-size: 0.7rem; }
+        .bar-bg { width: 100%; height: 6px; background: rgba(255,255,255,0.05); border-radius: 10px; overflow: hidden; }
+        .bar-fill { height: 100%; background: var(--cyan); width: 0%; transition: 1.5s ease; box-shadow: 0 0 10px var(--cyan); }
+
+        /* CONTACT */
+        .contact { text-align: center; }
+        .social-links { display: flex; justify-content: center; gap: 30px; margin-top: 50px; }
+        .social-links a { 
+            color: white; text-decoration: none; border: 1px solid var(--cyan); 
+            padding: 15px 30px; border-radius: 50px; transition: 0.3s; 
+            font-size: 0.8rem; letter-spacing: 2px;
+        }
+        .social-links a:hover { background: var(--cyan); color: black; box-shadow: 0 0 30px var(--cyan); }
+
+    </style>
+</head>
+<body>
+
+    <div class="cursor"></div>
+    <canvas id="bg-canvas"></canvas>
+
+    <nav>
+        <div class="logo">ZOYE<span>.</span></div>
+        <div style="font-size: 0.7rem; letter-spacing: 2px;">CREATIVE DIRECTOR // 2026</div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <h1 class="reveal">ZOYE</h1>
+            <h1 class="reveal outline">STUDIO</h1>
+            <p class="hero-sub">Z.WINTERS_123 // VISUAL ARCHITECT</p>
+        </section>
+
+        <section id="about">
+            <h2 class="sec-title">ABOUT<br><span class="outline">ME</span></h2>
+            <div class="about-content">
+                <p class="about-text">
+                    I am a <span class="highlight">Visual Storyteller</span> based in the digital realm. I specialize in turning complex ideas into buttery-smooth <span class="highlight">3D animations</span> and high-converting <span class="highlight">UI/UX designs</span>.
+                </p>
+                <div class="about-card" style="background:var(--glass); padding: 40px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.05);">
+                    <p>Focused on creating "Wow" moments for brands that aren't afraid to be bold.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2 class="sec-title">MY<br><span class="outline">ARSENAL</span></h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-info"><span>VIDEO EDITING</span><span>95%</span></div>
+                    <div class="bar-bg"><div class="bar-fill" data-percent="95%"></div></div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-info"><span>3D ANIMATION</span><span>88%</span></div>
+                    <div class="bar-bg"><div class="bar-fill" data-percent="88%"></div></div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-info"><span>UI/UX DESIGN</span><span>92%</span></div>
+                    <div class="bar-bg"><div class="bar-fill" data-percent="92%"></div></div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-info"><span>WEB DEVELOPMENT</span><span>85%</span></div>
+                    <div class="bar-bg"><div class="bar-fill" data-percent="85%"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact">
+            <h2 class="sec-title">LET'S<br><span class="outline">SYNC</span></h2>
+            <p>Ready to bring your vision to life?</p>
+            <div class="social-links">
+                <a href="https://www.instagram.com/z.winters_123" target="_blank">INSTAGRAM</a>
+                <a href="mailto:zoey.queenn.143@gmail.com">GMAIL</a>
+                <a href="#">DISCORD</a>
+            </div>
+            <p style="margin-top: 100px; opacity: 0.2; font-size: 0.7rem; letter-spacing: 5px;">© 2026 ZOYE STUDIO. ALL RIGHTS RESERVED.</p>
+        </section>
+    </main>
+
+    <script>
+        // Smooth Scroll
+        const lenis = new Lenis();
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+
+        // --- THREE.JS GOL GOLA ---
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('bg-canvas'), alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const geometry = new THREE.IcosahedronGeometry(2, 2);
+        const material = new THREE.MeshPhysicalMaterial({ 
+            color: 0x00ffff, wireframe: true, emissive: 0x00ffff, emissiveIntensity: 0.5 
+        });
+        const sphere = new THREE.Mesh(geometry, material);
+        scene.add(sphere);
+        camera.position.z = 5;
+
+        let mouseX = 0, mouseY = 0;
+        window.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX / window.innerWidth) - 0.5;
+            mouseY = (e.clientY / window.innerHeight) - 0.5;
+            gsap.to(".cursor", { x: e.clientX, y: e.clientY, duration: 0.2 });
+        });
+
+        function animate() {
+            requestAnimationFrame(animate);
+            sphere.rotation.y += 0.005;
+            sphere.rotation.x += (mouseY * 2 - sphere.rotation.x) * 0.1;
+            sphere.rotation.y += (mouseX * 2 - sphere.rotation.y) * 0.1;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.from(".reveal", { y: 150, opacity: 0, duration: 1.5, stagger: 0.3, ease: "power4.out" });
+
+        gsap.utils.toArray(".bar-fill").forEach(bar => {
+            gsap.to(bar, {
+                width: bar.getAttribute('data-percent'),
+                scrollTrigger: { trigger: bar, start: "top 90%" }
+            });
+        });
+
+        gsap.from(".about-content, .skill-card", {
+            scrollTrigger: { trigger: "#about", start: "top 70%" },
+            y: 50, opacity: 0, duration: 1, stagger: 0.2
+        });
+    </script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
